@@ -4,149 +4,2412 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>ELASUOTY TEX</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--blue:#14b8a6;--dark:#0f172a;--soft:#f5f1eb;--red:#e53935;--green:#0f766e}
-body{font-family:Arial,Tahoma,sans-serif;background:var(--soft);color:var(--dark)}
-button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
-header{background:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px #0000000d}
-.logo{font-size:25px;font-weight:900;letter-spacing:2px}nav{display:flex;gap:10px;flex-wrap:wrap}
-nav button{background:var(--blue);padding:10px 16px;border-radius:12px;font-weight:700}
-#notification{position:fixed;top:-100px;left:50%;transform:translateX(-50%);z-index:9999;min-width:280px;max-width:90%;padding:15px 22px;border-radius:14px;background:var(--dark);color:#fff;font-weight:800;text-align:center;box-shadow:0 10px 30px #0003;transition:.4s;opacity:0}
-#notification.show{top:20px;opacity:1}.warning{background:#a87c00!important}.success{background:var(--dark)!important}
-.hero{text-align:center;padding:55px 20px;background:linear-gradient(180deg,#fff,var(--soft))}
-.hero h1{font-size:clamp(34px,7vw,65px);letter-spacing:3px}.hero p{margin:14px auto;max-width:650px;font-size:18px;line-height:1.7}
-.container{max-width:1150px;margin:auto;padding:25px 18px}h2{text-align:center;margin:20px 0 25px}
-.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.cat,.subcat{background:#fff;border:2px solid transparent;border-radius:20px;padding:15px;text-align:center;box-shadow:0 5px 20px #00000009;transition:.2s}
-.cat:hover,.subcat:hover{border-color:var(--blue);transform:translateY(-3px)}
-.cat .pic,.subcat .pic{height:120px;border-radius:15px;background:#f0fdfa;display:grid;place-items:center;font-size:45px;margin-bottom:12px}
-#subCategoriesSection,#productsSection{display:none}.subcategories{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:850px;margin:auto}
-.subcat .pic{height:130px;font-size:48px}
-.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.section-head h2{margin:0}
-.back-btn{background:#fff;padding:10px 15px;border-radius:12px;font-weight:800;box-shadow:0 4px 15px #0000000b}
-.products{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:700px;margin:auto}
-.card{background:#fff;border-radius:18px;padding:12px;box-shadow:0 5px 20px #0000000b;transition:.2s;position:relative}.card:hover{transform:translateY(-4px)}
-.discount{position:absolute;top:-10px;right:-10px;width:58px;height:58px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;font-weight:900;z-index:5;box-shadow:0 4px 12px #0004;border:3px solid #fff}
-.product-img{height:180px;border-radius:14px;background:#f5fbfd;display:flex;align-items:center;justify-content:center}.product-icon{font-size:60px}
-.card h3{margin:10px 3px 7px;font-size:17px}.quality{display:inline-block;background:#edf9f4;color:var(--green);padding:5px 10px;border-radius:20px;font-size:12px;font-weight:900;margin-top:10px;border:1px solid #ccebdd}
-.old-price{font-size:14px;color:#888;text-decoration:line-through;margin:3px}.new-price{font-weight:900;font-size:21px;margin:5px 3px 10px}
-.colors{display:flex;gap:8px;margin:10px 3px}.color{width:27px;height:27px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #bbb}.color.selected{box-shadow:0 0 0 3px var(--dark)}
-.add,.primary{width:100%;padding:11px;border-radius:11px;background:var(--dark);color:#fff;font-weight:800;margin-top:5px}
-.offers-banner{width:100%;overflow:hidden;background:#ecfeff;border-top:1px solid #d2edf2;border-bottom:1px solid #d2edf2;padding:13px 0;direction:ltr}
-.offers-track{display:flex;width:max-content;gap:35px;align-items:center;animation:offersMove 25s linear infinite}
-.offer{direction:rtl;white-space:nowrap;font-size:15px;font-weight:900;color:#315b64;background:#fff;padding:8px 16px;border-radius:30px;border:1px solid #d4edf1}.discount-offer{color:#b52b2b;background:#fff0f0;border-color:#ffd0d0}.brand-offer{color:#16333b;background:#d7f0f5;border-color:#b9e1e8;letter-spacing:1px}
-@keyframes offersMove{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-.cart{background:#fff;border-radius:20px;padding:20px;margin-top:30px;box-shadow:0 5px 20px #0000000b}
-.row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #eee}.row button{background:#ffe5e5;color:#b00000;padding:7px 12px;border-radius:9px;font-weight:700}
-.order-box{margin-top:25px;background:#f8fdff;border:2px solid #dceff3;padding:20px;border-radius:18px}.order-title{font-size:22px;font-weight:900;margin-bottom:15px}
-.payment{background:#fff;border:2px solid var(--blue);padding:15px;border-radius:13px;font-weight:800;display:flex;align-items:center;justify-content:space-between}.payment span{font-size:14px;color:#567}
-.order-form{display:grid;gap:12px;margin-top:15px}.order-form input,.order-form select,.order-form textarea{width:100%;padding:14px;border:1px solid #d6e3e7;border-radius:12px;outline:0;background:#fff}
-.phone-row,.location-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.optional{font-size:13px;color:#70858a;line-height:1.7}.primary{padding:14px}
-.reviews-slider{width:100%;overflow:hidden;padding:5px 0 15px;direction:ltr}.reviews-track{display:flex;gap:15px;width:max-content;animation:reviewsMove 32s linear infinite}
-.review{direction:rtl;flex:0 0 280px;background:#fff;padding:20px;border-radius:18px;box-shadow:0 5px 20px #0000000b;line-height:1.8}.review strong{display:block;margin-top:8px}
-@keyframes reviewsMove{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-.contact-follow{text-align:center;margin-top:15px;background:#ecfeff;border:1px solid #d2edf2;border-radius:16px;padding:16px;line-height:1.8}.contact-title{font-weight:900;font-size:16px}
-.phone-link{display:inline-block;margin-top:5px;font-size:21px;font-weight:900;color:var(--dark);text-decoration:none;direction:ltr}
-footer{margin-top:50px;background:var(--dark);color:#fff;padding:35px 18px;text-align:center;line-height:2}
-@media(max-width:800px){.categories{grid-template-columns:repeat(2,1fr)}.subcategories{grid-template-columns:repeat(3,1fr);gap:10px}}
-@media(max-width:600px){header{padding:10px 12px;gap:7px}.logo{font-size:18px;letter-spacing:1px}nav{gap:5px}nav button{padding:7px 9px;font-size:12px;border-radius:9px}header.small{padding:6px 10px}header.small .logo{font-size:16px}header.small nav{gap:4px}header.small nav button{padding:5px 7px;font-size:11px}.hero{padding:35px 15px}.products{gap:10px}.product-img{height:145px}.product-icon{font-size:48px}.card{padding:9px}.card h3{font-size:15px}.new-price{font-size:18px}.phone-row,.location-row{grid-template-columns:1fr}.row{align-items:flex-start;flex-direction:column}.discount{width:52px;height:52px;font-size:12px;top:-7px;right:-7px}.review{flex:0 0 250px}.offers-track{gap:25px;animation-duration:20s}}
-@media(max-width:380px){.products{grid-template-columns:1fr}}
+
+:root{
+--blue:#C8A96B;
+--dark:#111111;
+--soft:#F4F0E8;
+--card:#FAF8F3;
+--red:#C62828;
+--green:#2E7D32;
+--gold:#C8A96B;
+--border:#E4DCCB;
+}
+
+body{
+font-family:Arial,Tahoma,sans-serif;
+background:var(--soft);
+color:var(--dark)
+}
+
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0}
+
+header{
+background:var(--card);
+padding:14px 5%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+z-index:100;
+box-shadow:0 2px 12px #00000012;
+transition:.25s;
+border-bottom:1px solid var(--border)
+}
+
+.logo{
+font-size:25px;
+font-weight:900;
+letter-spacing:2px;
+color:var(--dark)
+}
+
+nav{
+display:flex;
+gap:10px;
+flex-wrap:wrap
+}
+
+nav button{
+background:var(--dark);
+color:#fff;
+padding:10px 16px;
+border-radius:12px;
+font-weight:700;
+transition:.2s
+}
+
+nav button:hover{
+background:var(--gold);
+color:var(--dark)
+}
+
+#notification{
+position:fixed;
+top:-100px;
+left:50%;
+transform:translateX(-50%);
+z-index:9999;
+min-width:280px;
+max-width:90%;
+padding:15px 22px;
+border-radius:14px;
+background:var(--dark);
+color:#fff;
+font-weight:800;
+text-align:center;
+box-shadow:0 10px 30px #0003;
+transition:.4s;
+opacity:0
+}
+
+#notification.show{
+top:20px;
+opacity:1
+}
+
+#notification.warning{
+background:#9A7200
+}
+
+#notification.success{
+background:#2E7D32
+}
+
+.hero{
+text-align:center;
+padding:55px 20px;
+background:linear-gradient(180deg,#FAF8F3,#F4F0E8)
+}
+
+.hero h1{
+font-size:clamp(34px,7vw,65px);
+letter-spacing:3px;
+color:var(--dark)
+}
+
+.hero p{
+margin:14px auto;
+max-width:650px;
+font-size:18px;
+line-height:1.7;
+color:#514C43
+}
+
+.container{
+max-width:1150px;
+margin:auto;
+padding:25px 18px
+}
+
+h2{
+text-align:center;
+margin:20px 0 25px;
+color:var(--dark)
+}
+
+.categories{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:18px
+}
+
+.cat,.subcat{
+background:var(--card);
+border:2px solid transparent;
+border-radius:20px;
+padding:15px;
+text-align:center;
+box-shadow:0 5px 20px #0000000d;
+transition:.2s
+}
+
+.cat:hover,.subcat:hover{
+border-color:var(--gold);
+transform:translateY(-3px)
+}
+
+.cat .pic,.subcat .pic{
+height:120px;
+border-radius:15px;
+background:#F1EBDD;
+display:grid;
+place-items:center;
+font-size:45px;
+margin-bottom:12px
+}
+
+#subCategoriesSection,
+#productsSection{
+display:none
+}
+
+.subcategories{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px;
+max-width:850px;
+margin:auto
+}
+
+.subcat .pic{
+height:130px;
+font-size:48px
+}
+
+.section-head{
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin-bottom:20px
+}
+
+.section-head h2{
+margin:0
+}
+
+.back-btn{
+background:var(--card);
+color:var(--dark);
+padding:10px 15px;
+border-radius:12px;
+font-weight:800;
+box-shadow:0 4px 15px #0000000b;
+border:1px solid var(--border)
+}
+
+.back-btn:hover{
+background:var(--gold)
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:18px;
+max-width:700px;
+margin:auto
+}
+
+.card{
+background:var(--card);
+border-radius:18px;
+padding:12px;
+box-shadow:0 5px 20px #0000000b;
+transition:.2s;
+position:relative;
+border:1px solid var(--border)
+}
+
+.card:hover{
+transform:translateY(-4px);
+box-shadow:0 10px 25px #00000014
+}
+
+.discount{
+position:absolute;
+top:-10px;
+right:-10px;
+width:58px;
+height:58px;
+border-radius:50%;
+background:var(--red);
+color:#fff;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+font-size:13px;
+font-weight:900;
+z-index:5;
+box-shadow:0 4px 12px #0004;
+border:3px solid var(--card)
+}
+
+.product-img{
+height:180px;
+border-radius:14px;
+background:#F1EBDD;
+display:flex;
+align-items:center;
+justify-content:center
+}
+
+.product-icon{
+font-size:60px
+}
+
+.card h3{
+margin:10px 3px 7px;
+font-size:17px
+}
+
+.quality{
+display:inline-block;
+background:#F1E8D2;
+color:#70571E;
+padding:5px 10px;
+border-radius:20px;
+font-size:12px;
+font-weight:900;
+margin-top:10px;
+border:1px solid #DCC898
+}
+
+.old-price{
+font-size:14px;
+color:#888;
+text-decoration:line-through;
+margin:3px
+}
+
+.new-price{
+font-weight:900;
+font-size:21px;
+margin:5px 3px 10px;
+color:var(--dark)
+}
+
+.colors{
+display:flex;
+gap:8px;
+margin:10px 3px
+}
+
+.color{
+width:27px;
+height:27px;
+border-radius:50%;
+border:3px solid var(--card);
+box-shadow:0 0 0 1px #999
+}
+
+.color.selected{
+box-shadow:0 0 0 3px var(--gold)
+}
+
+/* ================= QUANTITY UNDER COLORS ================= */
+
+.quantity-title{
+font-size:14px;
+font-weight:800;
+margin:12px 3px 6px;
+color:#514C43
+}
+
+.product-quantity{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:12px;
+margin:5px 0 12px
+}
+
+.product-quantity-btn{
+width:34px;
+height:34px;
+border-radius:10px;
+background:var(--dark);
+color:#fff;
+font-size:21px;
+font-weight:900;
+display:flex;
+align-items:center;
+justify-content:center;
+transition:.2s
+}
+
+.product-quantity-btn:hover{
+background:var(--gold);
+color:var(--dark)
+}
+
+.product-quantity-number{
+min-width:35px;
+height:34px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:18px;
+font-weight:900;
+background:#F1EBDD;
+border-radius:9px
+}
+
+.add{
+width:100%;
+padding:11px;
+border-radius:11px;
+background:var(--dark);
+color:#fff;
+font-weight:800;
+margin-top:5px;
+transition:.2s
+}
+
+.add:hover{
+background:var(--gold);
+color:var(--dark)
+}
+
+.offers-banner{
+width:100%;
+overflow:hidden;
+background:#EDE5D4;
+border-top:1px solid #DCCFB3;
+border-bottom:1px solid #DCCFB3;
+padding:13px 0;
+direction:ltr
+}
+
+.offers-track{
+display:flex;
+width:max-content;
+gap:35px;
+align-items:center;
+animation:offersMove 25s linear infinite
+}
+
+.offer{
+direction:rtl;
+white-space:nowrap;
+font-size:15px;
+font-weight:900;
+color:#51462E;
+background:var(--card);
+padding:8px 16px;
+border-radius:30px;
+border:1px solid #DCCFB3
+}
+
+.discount-offer{
+color:#A32121;
+background:#FFF0F0;
+border-color:#E9BBBB
+}
+
+.brand-offer{
+color:var(--dark);
+background:#E2D3AD;
+border-color:#C8A96B;
+letter-spacing:1px
+}
+
+@keyframes offersMove{
+0%{transform:translateX(0)}
+100%{transform:translateX(-50%)}
+}
+
+/* ================= CART ================= */
+
+.cart{
+background:var(--card);
+border-radius:20px;
+padding:20px;
+margin-top:30px;
+box-shadow:0 5px 20px #0000000b;
+border:1px solid var(--border)
+}
+
+.row{
+display:flex;
+justify-content:space-between;
+gap:15px;
+align-items:center;
+padding:14px 0;
+border-bottom:1px solid var(--border)
+}
+
+.cart-product-info{
+flex:1;
+font-weight:700;
+line-height:1.7
+}
+
+.quantity-box{
+display:flex;
+align-items:center;
+gap:8px;
+direction:ltr
+}
+
+.quantity-btn{
+width:34px;
+height:34px;
+border-radius:9px;
+background:var(--dark);
+color:#fff;
+font-size:20px;
+font-weight:900;
+display:flex;
+align-items:center;
+justify-content:center;
+transition:.2s
+}
+
+.quantity-btn:hover{
+background:var(--gold);
+color:var(--dark)
+}
+
+.quantity-number{
+min-width:35px;
+text-align:center;
+font-size:18px;
+font-weight:900
+}
+
+.delete-btn{
+background:#FFE5E5;
+color:#B00000;
+padding:8px 12px;
+border-radius:9px;
+font-weight:700
+}
+
+.delete-btn:hover{
+background:#C62828;
+color:#fff
+}
+
+.order-box{
+margin-top:25px;
+background:#F7F2E8;
+border:2px solid #E0D4BA;
+padding:20px;
+border-radius:18px
+}
+
+.order-title{
+font-size:22px;
+font-weight:900;
+margin-bottom:15px
+}
+
+.payment{
+background:var(--card);
+border:2px solid var(--gold);
+padding:15px;
+border-radius:13px;
+font-weight:800;
+display:flex;
+align-items:center;
+justify-content:space-between
+}
+
+.payment span{
+font-size:14px;
+color:#6C665A
+}
+
+.order-form{
+display:grid;
+gap:12px;
+margin-top:15px
+}
+
+.order-form input,
+.order-form select,
+.order-form textarea{
+width:100%;
+padding:14px;
+border:1px solid #D6CCBA;
+border-radius:12px;
+outline:0;
+background:#fff;
+color:var(--dark)
+}
+
+.order-form input:focus,
+.order-form select:focus,
+.order-form textarea:focus{
+border-color:var(--gold);
+box-shadow:0 0 0 2px #C8A96B22
+}
+
+.phone-row,
+.location-row{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px
+}
+
+.optional{
+font-size:13px;
+color:#70858A;
+line-height:1.7
+}
+
+.primary{
+background:var(--dark);
+color:#fff;
+padding:14px;
+border-radius:12px;
+font-weight:900;
+width:100%;
+transition:.2s
+}
+
+.primary:hover{
+background:var(--gold);
+color:var(--dark)
+}
+
+.reviews-slider{
+width:100%;
+overflow:hidden;
+padding:5px 0 15px;
+direction:ltr
+}
+
+.reviews-track{
+display:flex;
+gap:15px;
+width:max-content;
+animation:reviewsMove 32s linear infinite
+}
+
+.review{
+direction:rtl;
+flex:0 0 280px;
+background:var(--card);
+padding:20px;
+border-radius:18px;
+box-shadow:0 5px 20px #0000000b;
+line-height:1.8;
+border:1px solid var(--border)
+}
+
+.review strong{
+display:block;
+margin-top:8px
+}
+
+@keyframes reviewsMove{
+0%{transform:translateX(0)}
+100%{transform:translateX(-50%)}
+}
+
+.contact-follow{
+text-align:center;
+margin-top:15px;
+background:#EDE5D4;
+border:1px solid #DCCFB3;
+border-radius:16px;
+padding:16px;
+line-height:1.8
+}
+
+.contact-title{
+font-weight:900;
+font-size:16px
+}
+
+.phone-link{
+display:inline-block;
+margin-top:5px;
+font-size:21px;
+font-weight:900;
+color:var(--dark);
+text-decoration:none;
+direction:ltr;
+cursor:pointer
+}
+
+.phone-link:hover{
+color:#8B6B2D
+}
+
+footer{
+margin-top:50px;
+background:var(--dark);
+color:#fff;
+padding:35px 18px;
+text-align:center;
+line-height:2
+}
+
+footer strong{
+color:var(--gold)
+}
+
+@media(max-width:800px){
+
+.categories{
+grid-template-columns:repeat(2,1fr)
+}
+
+.subcategories{
+grid-template-columns:repeat(3,1fr);
+gap:10px
+}
+
+}
+
+@media(max-width:600px){
+
+header{
+padding:10px 12px;
+gap:7px
+}
+
+.logo{
+font-size:18px;
+letter-spacing:1px
+}
+
+nav{
+gap:5px
+}
+
+nav button{
+padding:7px 9px;
+font-size:12px;
+border-radius:9px
+}
+
+header.small{
+padding:6px 10px
+}
+
+header.small .logo{
+font-size:16px
+}
+
+header.small nav{
+gap:4px
+}
+
+header.small nav button{
+padding:5px 7px;
+font-size:11px
+}
+
+.hero{
+padding:35px 15px
+}
+
+.products{
+gap:10px
+}
+
+.product-img{
+height:145px
+}
+
+.product-icon{
+font-size:48px
+}
+
+.card{
+padding:9px
+}
+
+.card h3{
+font-size:15px
+}
+
+.new-price{
+font-size:18px
+}
+
+.phone-row,
+.location-row{
+grid-template-columns:1fr
+}
+
+.row{
+align-items:flex-start;
+flex-wrap:wrap
+}
+
+.cart-product-info{
+width:100%;
+flex:none
+}
+
+.quantity-box{
+margin-top:4px
+}
+
+.delete-btn{
+margin-right:auto
+}
+
+.discount{
+width:52px;
+height:52px;
+font-size:12px;
+top:-7px;
+right:-7px
+}
+
+.review{
+flex:0 0 250px
+}
+
+.offers-track{
+gap:25px;
+animation-duration:20s
+}
+
+}
+
+@media(max-width:380px){
+
+.products{
+grid-template-columns:1fr
+}
+
+.quantity-btn{
+width:32px;
+height:32px
+}
+
+}
 </style>
 </head>
-<body>
-<div id="notification"></div>
-<header><div class="logo">ELASUOTY TEX</div><nav><button onclick="goTo('categoriesSection')">الأقسام</button><button onclick="goTo('cart')">🛒 السلة (<span id="cartCount">0</span>)</button><button onclick="toggleLang()">English</button></nav></header>
-<main>
-<section class="hero"><h1>ELASUOTY TEX</h1><p>جودة تقدر تثق فيها، ومنتجات نختارها بعناية لتوصلك بأفضل صورة.</p></section>
-<section class="container" id="categoriesSection"><h2>اختار القسم</h2><div class="categories">
-<div class="cat" onclick="openCategory('إحرام')"><div class="pic">🕋</div><b>فوط إحرام</b></div>
-<div class="cat" onclick="openTowels()"><div class="pic">🧺</div><b>فوط</b></div>
-<div class="cat" onclick="openCategory('بشاكير')"><div class="pic">🛁</div><b>بشاكير</b></div>
-<div class="cat" onclick="openCategory('أرواب')"><div class="pic">🥋</div><b>أرواب</b></div>
-</div></section>
-<section class="container" id="subCategoriesSection"><div class="section-head"><h2>أقسام الفوط</h2><button class="back-btn" onclick="backToMainCategories()">← الأقسام</button></div><div class="subcategories">
-<div class="subcat" onclick="openSubCategory('مطبخ')"><div class="pic">🧑‍🍳</div><b>فوط مطبخ</b></div>
-<div class="subcat" onclick="openSubCategory('دواسات')"><div class="pic">🦶</div><b>دواسات</b></div>
-<div class="subcat" onclick="openSubCategory('طباعة')"><div class="pic">🖨️</div><b>فوط طباعة</b></div>
-</div></section>
-<section class="container" id="productsSection"><div class="section-head"><h2 id="categoryTitle">المنتجات</h2><button class="back-btn" onclick="backFromProducts()">← رجوع</button></div><div id="products" class="products"></div></section>
-<section class="offers-banner"><div class="offers-track">
-<div class="offer discount-offer">🔥 خصومات تصل إلى 60%</div><div class="offer">🌿 قطن 100%</div><div class="offer brand-offer">✦ ELASUOTY TEX ✦</div><div class="offer">🚚 الشحن والتوصيل لباب البيت</div><div class="offer">💵 الدفع عند الاستلام</div><div class="offer">⭐ جودة تقدر تثق فيها</div>
-<div class="offer discount-offer">🔥 خصومات تصل إلى 60%</div><div class="offer">🌿 قطن 100%</div><div class="offer brand-offer">✦ ELASUOTY TEX ✦</div><div class="offer">🚚 الشحن والتوصيل لباب البيت</div><div class="offer">💵 الدفع عند الاستلام</div><div class="offer">⭐ جودة تقدر تثق فيها</div>
-</div></section>
-<section class="container" id="cart"><h2>سلة الطلب</h2><div class="cart"><div id="cartItems">السلة فارغة.</div><h3 id="total" style="margin-top:15px">الإجمالي: 0 EGP</h3>
-<div class="order-box"><div class="order-title">تأكيد الطلب</div><div class="payment"><div>💵 الدفع عند الاستلام</div><span>Cash on Delivery</span></div>
-<div class="order-form">
-<input id="name" placeholder="اسم العميل *"><div class="phone-row"><input id="phone1" placeholder="رقم الهاتف الأول *" type="tel"><input id="phone2" placeholder="رقم الهاتف الثاني (اختياري)" type="tel"></div>
-<div class="location-row"><select id="governorate" onchange="updateCities()"><option value="">اختر المحافظة *</option><option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>الغربية</option><option>الدقهلية</option><option>الشرقية</option><option>القليوبية</option><option>المنوفية</option><option>دمياط</option><option>كفر الشيخ</option><option>البحيرة</option><option>بورسعيد</option><option>الإسماعيلية</option><option>السويس</option></select>
-<select id="city" disabled><option>اختر المحافظة أولًا</option></select></div>
-<input id="area" placeholder="المنطقة / الشارع *"><textarea id="address" rows="3" placeholder="العنوان بالتفصيل (اختياري)"></textarea>
-<div class="optional">رقم الهاتف الثاني والعنوان بالتفصيل اختياريان.<br>بعد تأكيد الطلب سيتم التواصل معك في أقرب وقت من شركة الشحن.</div>
-<button class="primary" onclick="placeOrder()">تأكيد الطلب</button>
-</div></div></div></section>
-<section class="container"><h2>آراء عملائنا</h2><div class="reviews-slider"><div class="reviews-track">
-<div class="review">⭐⭐⭐⭐⭐<br>الخامة ممتازة جدًا والتعامل محترم.<strong>— أحمد</strong></div><div class="review">⭐⭐⭐⭐⭐<br>الطلب وصل بسرعة والجودة أحسن من المتوقع.<strong>— محمد</strong></div><div class="review">⭐⭐⭐⭐⭐<br>الفوط خامتها ناعمة وشكلها جميل جدًا.<strong>— محمود</strong></div><div class="review">⭐⭐⭐⭐⭐<br>تجربة ممتازة وهطلب تاني إن شاء الله.<strong>— يوسف</strong></div><div class="review">⭐⭐⭐⭐⭐<br>السعر ممتاز مقابل الجودة.<strong>— كريم</strong></div><div class="review">⭐⭐⭐⭐⭐<br>التعامل كان محترم والطلب وصل كويس.<strong>— عمر</strong></div>
-<div class="review">⭐⭐⭐⭐⭐<br>بشكير ممتاز والخامة تقيلة وحلوة.<strong>— عبدالرحمن</strong></div><div class="review">⭐⭐⭐⭐⭐<br>الموقع سهل جدًا والطلب أخد دقائق.<strong>— مصطفى</strong></div><div class="review">⭐⭐⭐⭐⭐<br>جودة كويسة جدًا وأنصح بالتجربة.<strong>— زياد</strong></div><div class="review">⭐⭐⭐⭐⭐<br>المنتج وصل زي الصور بالظبط.<strong>— علي</strong></div>
-<div class="review">⭐⭐⭐⭐⭐<br>الخامة ممتازة جدًا والتعامل محترم.<strong>— أحمد</strong></div><div class="review">⭐⭐⭐⭐⭐<br>الطلب وصل بسرعة والجودة أحسن من المتوقع.<strong>— محمد</strong></div><div class="review">⭐⭐⭐⭐⭐<br>الفوط خامتها ناعمة وشكلها جميل جدًا.<strong>— محمود</strong></div><div class="review">⭐⭐⭐⭐⭐<br>تجربة ممتازة وهطلب تاني إن شاء الله.<strong>— يوسف</strong></div>
-</div></div><div class="contact-follow"><div class="contact-title">📞 للتواصل ومتابعة الطلب</div><a href="tel:+201024010331" class="phone-link">📞 +201024010331</a></div></section>
-</main>
-<footer><strong>ELASUOTY TEX</strong><br>جودة تقدر تثق فيها — اطلب بسهولة من موقعنا.<br>© 2026 ELASUOTY TEX</footer>
-<script>
-const SCRIPT_URL="https://script.google.com/macros/s/AKfycbxo68cmp3aeCPQr5GJcAmzN7xK0BWQEMz3Hwzhx-nZM903iE83c8IAxnd-ZL3dfLKU/exec";
-const products=[
-{id:1,name:"منتج إحرام تجريبي 1",cat:"إحرام",price:650,discount:40,emoji:"🕋",colors:[["أبيض","#fff"],["لبني","#bfe7f2"],["بيج","#d8c2a0"]]},
-{id:2,name:"منتج إحرام تجريبي 2",cat:"إحرام",price:700,discount:30,emoji:"🕋",colors:[["أبيض","#fff"],["رمادي","#aaa"]]},
-{id:3,name:"فوطة مطبخ تجريبية 1",cat:"مطبخ",price:180,discount:35,emoji:"🧑‍🍳",colors:[["أبيض","#fff"],["لبني","#bfe7f2"],["بيج","#d8c2a0"]]},
-{id:4,name:"فوطة مطبخ تجريبية 2",cat:"مطبخ",price:220,discount:50,emoji:"🧑‍🍳",colors:[["أبيض","#fff"],["رمادي","#aaa"]]},
-{id:5,name:"دواسة تجريبية 1",cat:"دواسات",price:250,discount:25,emoji:"🦶",colors:[["بيج","#d8c2a0"],["رمادي","#aaa"]]},
-{id:6,name:"دواسة تجريبية 2",cat:"دواسات",price:300,discount:60,emoji:"🦶",colors:[["أبيض","#fff"],["لبني","#bfe7f2"]]},
-{id:7,name:"فوطة طباعة تجريبية 1",cat:"طباعة",price:280,discount:45,emoji:"🖨️",colors:[["أبيض","#fff"],["لبني","#bfe7f2"]]},
-{id:8,name:"فوطة طباعة تجريبية 2",cat:"طباعة",price:320,discount:30,emoji:"🖨️",colors:[["أبيض","#fff"],["بيج","#d8c2a0"]]},
-{id:9,name:"بشكير تجريبي 1",cat:"بشاكير",price:420,discount:40,emoji:"🛁",colors:[["أبيض","#fff"],["لبني","#bfe7f2"]]},
-{id:10,name:"بشكير تجريبي 2",cat:"بشاكير",price:470,discount:55,emoji:"🛁",colors:[["أبيض","#fff"],["رمادي","#aaa"]]},
-{id:11,name:"روب تجريبي 1",cat:"أرواب",price:850,discount:35,emoji:"🥋",colors:[["أبيض","#fff"],["بيج","#d8c2a0"]]},
-{id:12,name:"روب تجريبي 2",cat:"أرواب",price:900,discount:60,emoji:"🥋",colors:[["أبيض","#fff"],["لبني","#bfe7f2"]]}
-];
-let cart=JSON.parse(localStorage.getItem("elasuotyCart")||"[]");const selected={};
-const cities={"القاهرة":["مدينة نصر","مصر الجديدة","المعادي","حلوان","التجمع الخامس","الشروق","العباسية"],"الجيزة":["الجيزة","6 أكتوبر","الشيخ زايد","العجوزة","الدقي","الهرم","فيصل"],"الإسكندرية":["الإسكندرية","سموحة","سيدي جابر","العصافرة","ميامي","المنتزه","برج العرب"],"الغربية":["المحلة الكبرى","طنطا","زفتى","كفر الزيات","سمنود","قطور","بسيون"],"الدقهلية":["المنصورة","ميت غمر","طلخا","دكرنس","السنبلاوين","أجا"],"الشرقية":["الزقازيق","العاشر من رمضان","بلبيس","منيا القمح","فاقوس","أبو كبير"],"القليوبية":["بنها","شبرا الخيمة","قليوب","الخصوص","الخانكة","طوخ"],"المنوفية":["شبين الكوم","منوف","السادات","أشمون","الباجور","قويسنا"],"دمياط":["دمياط","رأس البر","دمياط الجديدة","فارسكور","كفر سعد"],"كفر الشيخ":["كفر الشيخ","دسوق","فوه","مطوبس","الحامول","بلطيم"],"البحيرة":["دمنهور","كفر الدوار","رشيد","إدكو","أبو حمص","حوش عيسى"],"بورسعيد":["بورسعيد","بورفؤاد"],"الإسماعيلية":["الإسماعيلية","فايد","القنطرة شرق","القنطرة غرب"],"السويس":["السويس","العين السخنة","عتاقة"]};
 
-function openTowels(){hide("categoriesSection");show("subCategoriesSection");hide("productsSection");scrollTo(0,0)}
-function openCategory(cat){hide("categoriesSection");hide("subCategoriesSection");show("productsSection");document.getElementById("categoryTitle").textContent=cat;renderProducts(products.filter(p=>p.cat===cat));scrollTo(0,0)}
-function openSubCategory(cat){hide("subCategoriesSection");show("productsSection");document.getElementById("categoryTitle").textContent=cat;renderProducts(products.filter(p=>p.cat===cat));scrollTo(0,0)}
-function backToMainCategories(){hide("subCategoriesSection");hide("productsSection");show("categoriesSection");document.getElementById("categoriesSection").scrollIntoView({behavior:"smooth"})}
-function backFromProducts(){hide("productsSection");let t=document.getElementById("categoryTitle").textContent;if(["مطبخ","دواسات","طباعة"].includes(t)){show("subCategoriesSection");scrollTo(0,0)}else{show("categoriesSection");document.getElementById("categoriesSection").scrollIntoView({behavior:"smooth"})}}
-function hide(id){document.getElementById(id).style.display="none"}function show(id){document.getElementById(id).style.display="block"}
-function renderProducts(list){document.getElementById("products").innerHTML=list.map(p=>{let np=Math.round(p.price-p.price*p.discount/100);return `<div class="card"><div class="discount">-${p.discount}%</div><div class="product-img"><span class="product-icon">${p.emoji}</span></div><div class="quality">100% قطن</div><h3>${p.name}</h3><div class="old-price">${p.price.toLocaleString()} EGP</div><div class="new-price">${np.toLocaleString()} EGP</div><div>اختار اللون:</div><div class="colors">${p.colors.map((c,i)=>`<button class="color" title="${c[0]}" style="background:${c[1]}" onclick="chooseColor(${p.id},${i},this)"></button>`).join("")}</div><button class="add" onclick="addToCart(${p.id})">🛒 إضافة للطلب</button></div>`}).join("")}
-function chooseColor(id,i,el){selected[id]=i;el.parentElement.querySelectorAll(".color").forEach(x=>x.classList.remove("selected"));el.classList.add("selected")}
-function addToCart(id){if(selected[id]===undefined){showNotification("⚠ من فضلك اختر اللون أولًا","warning");return}let p=products.find(x=>x.id===id),color=p.colors[selected[id]][0],found=cart.find(x=>x.id===id&&x.color===color);if(found)found.qty++;else cart.push({id,color,qty:1});saveCart();showNotification("✓ تمت إضافة المنتج للسلة","success")}
-function saveCart(){localStorage.setItem("elasuotyCart",JSON.stringify(cart));renderCart()}
-function renderCart(){document.getElementById("cartCount").textContent=cart.reduce((a,x)=>a+x.qty,0);let box=document.getElementById("cartItems");if(!cart.length){box.textContent="السلة فارغة.";document.getElementById("total").textContent="الإجمالي: 0 EGP";return}let total=0;box.innerHTML=cart.map((x,i)=>{let p=products.find(z=>z.id===x.id),np=Math.round(p.price-p.price*p.discount/100);total+=np*x.qty;return `<div class="row"><span>${p.name} — ${x.color} × ${x.qty}</span><button onclick="removeItem(${i})">حذف</button></div>`}).join("");document.getElementById("total").textContent="الإجمالي: "+total.toLocaleString()+" EGP"}
-function removeItem(i){cart.splice(i,1);saveCart();showNotification("تم حذف المنتج من السلة","success")}
-function updateCities(){let g=document.getElementById("governorate").value,c=document.getElementById("city");c.innerHTML="";if(!g){c.disabled=true;c.innerHTML="<option>اختر المحافظة أولًا</option>";return}c.disabled=false;c.innerHTML="<option value=''>اختر المدينة</option>";cities[g].forEach(x=>{let o=document.createElement("option");o.value=x;o.textContent=x;c.appendChild(o)})}
+<body>
+
+<div id="notification"></div>
+
+<header>
+
+<div class="logo">
+ELASUOTY TEX
+</div>
+
+<nav>
+
+<button onclick="goTo('categoriesSection')">
+الأقسام
+</button>
+
+<button onclick="goTo('cart')">
+🛒 السلة (<span id="cartCount">0</span>)
+</button>
+
+<button onclick="toggleLang()">
+English
+</button>
+
+</nav>
+
+</header>
+
+<main>
+
+<section class="hero">
+
+<h1>
+ELASUOTY TEX
+</h1>
+
+<p>
+جودة تقدر تثق فيها، ومنتجات نختارها بعناية لتوصلك بأفضل صورة.
+</p>
+
+</section>
+
+<section class="container" id="categoriesSection">
+
+<h2>
+اختار القسم
+</h2>
+
+<div class="categories">
+
+<div class="cat" onclick="openCategory('إحرام')">
+<div class="pic">🕋</div>
+<b>فوط إحرام</b>
+</div>
+
+<div class="cat" onclick="openTowels()">
+<div class="pic">🧺</div>
+<b>فوط</b>
+</div>
+
+<div class="cat" onclick="openCategory('بشاكير')">
+<div class="pic">🛁</div>
+<b>بشاكير</b>
+</div>
+
+<div class="cat" onclick="openCategory('أرواب')">
+<div class="pic">🥋</div>
+<b>أرواب</b>
+</div>
+
+</div>
+
+</section>
+
+<section class="container" id="subCategoriesSection">
+
+<div class="section-head">
+
+<h2>
+أقسام الفوط
+</h2>
+
+<button class="back-btn" onclick="backToMainCategories()">
+← الأقسام
+</button>
+
+</div>
+
+<div class="subcategories">
+
+<div class="subcat" onclick="openSubCategory('مطبخ')">
+<div class="pic">🧑‍🍳</div>
+<b>فوط مطبخ</b>
+</div>
+
+<div class="subcat" onclick="openSubCategory('دواسات')">
+<div class="pic">🦶</div>
+<b>دواسات</b>
+</div>
+
+<div class="subcat" onclick="openSubCategory('طباعة')">
+<div class="pic">🖨️</div>
+<b>فوط طباعة</b>
+</div>
+
+</div>
+
+</section>
+
+<section class="container" id="productsSection">
+
+<div class="section-head">
+
+<h2 id="categoryTitle">
+المنتجات
+</h2>
+
+<button class="back-btn" onclick="backFromProducts()">
+← رجوع
+</button>
+
+</div>
+
+<div id="products" class="products"></div>
+
+</section>
+
+<section class="offers-banner">
+
+<div class="offers-track">
+
+<div class="offer discount-offer">
+🔥 خصومات تصل إلى 60%
+</div>
+
+<div class="offer">
+🌿 قطن 100%
+</div>
+
+<div class="offer brand-offer">
+✦ ELASUOTY TEX ✦
+</div>
+
+<div class="offer">
+🚚 الشحن والتوصيل لباب البيت
+</div>
+
+<div class="offer">
+💵 الدفع عند الاستلام
+</div>
+
+<div class="offer">
+⭐ جودة تقدر تثق فيها
+</div>
+
+<div class="offer discount-offer">
+🔥 خصومات تصل إلى 60%
+</div>
+
+<div class="offer">
+🌿 قطن 100%
+</div>
+
+<div class="offer brand-offer">
+✦ ELASUOTY TEX ✦
+</div>
+
+<div class="offer">
+🚚 الشحن والتوصيل لباب البيت
+</div>
+
+<div class="offer">
+💵 الدفع عند الاستلام
+</div>
+
+<div class="offer">
+⭐ جودة تقدر تثق فيها
+</div>
+
+</div>
+
+</section>
+
+<section class="container" id="cart">
+
+<h2>
+سلة الطلب
+</h2>
+
+<div class="cart">
+
+<div id="cartItems">
+السلة فارغة.
+</div>
+
+<h3 id="total" style="margin-top:15px">
+الإجمالي: 0 EGP
+</h3>
+
+<div class="order-box">
+
+<div class="order-title">
+تأكيد الطلب
+</div>
+
+<div class="payment">
+
+<div>
+💵 الدفع عند الاستلام
+</div>
+
+<span>
+Cash on Delivery
+</span>
+
+</div>
+
+<div class="order-form">
+
+<input
+id="name"
+placeholder="اسم العميل *"
+>
+
+<div class="phone-row">
+
+<input
+id="phone1"
+placeholder="رقم الهاتف الأول *"
+type="tel"
+>
+
+<input
+id="phone2"
+placeholder="رقم الهاتف الثاني (اختياري)"
+type="tel"
+>
+
+</div>
+
+<div class="location-row">
+
+<select id="governorate" onchange="updateCities()">
+
+<option value="">
+اختر المحافظة *
+</option>
+
+<option>القاهرة</option>
+<option>الجيزة</option>
+<option>الإسكندرية</option>
+<option>الغربية</option>
+<option>الدقهلية</option>
+<option>الشرقية</option>
+<option>القليوبية</option>
+<option>المنوفية</option>
+<option>دمياط</option>
+<option>كفر الشيخ</option>
+<option>البحيرة</option>
+<option>بورسعيد</option>
+<option>الإسماعيلية</option>
+<option>السويس</option>
+
+</select>
+
+<select id="city" disabled>
+
+<option>
+اختر المحافظة أولًا
+</option>
+
+</select>
+
+</div>
+
+<input
+id="area"
+placeholder="المنطقة / الشارع *"
+>
+
+<textarea
+id="address"
+rows="3"
+placeholder="العنوان بالتفصيل (اختياري)"
+></textarea>
+
+<div class="optional">
+
+رقم الهاتف الثاني والعنوان بالتفصيل اختياريان.
+
+<br>
+
+بعد تأكيد الطلب سيتم التواصل معك في أقرب وقت من شركة الشحن.
+
+</div>
+
+<button class="primary" onclick="placeOrder()">
+تأكيد الطلب
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="container">
+
+<h2>
+آراء عملائنا
+</h2>
+
+<div class="reviews-slider">
+
+<div class="reviews-track">
+
+<div class="review">
+⭐⭐⭐⭐⭐
+<br>
+الخامة ممتازة جدًا والتعامل محترم.
+<strong>— أحمد</strong>
+</div>
+
+<div class="review">
+⭐⭐⭐⭐⭐
+<br>
+الطلب وصل بسرعة والجودة أحسن من المتوقع.
+<strong>— محمد</strong>
+</div>
+
+<div class="review">
+⭐⭐⭐⭐⭐
+<br>
+الفوط خامتها ناعمة وشكلها جميل جدًا.
+<strong>— محمود</strong>
+</div>
+
+<div class="review">
+⭐⭐⭐⭐⭐
+<br>
+تجربة ممتازة وهطلب تاني إن شاء الله.
+<strong>— يوسف</strong>
+</div>
+
+<div class="review">
+⭐⭐⭐⭐⭐
+<br>
+السعر ممتاز مقابل الجودة.
+<strong>— كريم</strong>
+</div>
+
+<div class="review">
+⭐⭐⭐⭐⭐
+<br>
+التعامل كان محترم والطلب وصل كويس.
+<strong>— عمر</strong>
+</div>
+
+<div class="review">
+⭐⭐⭐⭐⭐
+<br>
+بشكير ممتاز والخامة تقيلة وحلوة.
+<strong>— عبدالرحمن</strong>
+</div>
+
+<div class="review">
+⭐⭐⭐⭐⭐
+<br>
+الموقع سهل جدًا والطلب أخد دقائق.
+<strong>— مصطفى</strong>
+</div>
+
+<div class="review">
+⭐⭐⭐⭐⭐
+<br>
+جودة كويسة جدًا وأنصح بالتجربة.
+<strong>— زياد</strong>
+</div>
+
+<div class="review">
+⭐⭐⭐⭐⭐
+<br>
+المنتج وصل زي الصور بالظبط.
+<strong>— علي</strong>
+</div>
+
+</div>
+
+</div>
+
+<div class="contact-follow">
+
+<div class="contact-title">
+📞 للتواصل ومتابعة الطلب
+</div>
+
+<a
+href="tel:+201024010331"
+class="phone-link"
+>
+📞 +201024010331
+</a>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+
+<strong>
+ELASUOTY TEX
+</strong>
+
+<br>
+
+جودة تقدر تثق فيها — اطلب بسهولة من موقعنا.
+
+<br>
+
+© 2026 ELASUOTY TEX
+
+</footer>
+
+<script>
+
+/* ==================================================
+   رابط Google Apps Script
+================================================== */
+
+const APPS_SCRIPT_URL =
+"https://script.google.com/macros/s/AKfycbwil9xrUUGwubb_XQ49QUFIpvz_e5i2QRujVNyU7jBd3eHDGHEBU80gED47o54l34Wp/exec";
+
+
+/* ================= DATA ================= */
+
+const products=[
+
+{
+id:1,
+name:"منتج إحرام تجريبي 1",
+cat:"إحرام",
+price:650,
+discount:40,
+emoji:"🕋",
+colors:[
+["أبيض","#fff"],
+["لبني","#bfe7f2"],
+["بيج","#d8c2a0"]
+]
+},
+
+{
+id:2,
+name:"منتج إحرام تجريبي 2",
+cat:"إحرام",
+price:700,
+discount:30,
+emoji:"🕋",
+colors:[
+["أبيض","#fff"],
+["رمادي","#aaa"]
+]
+},
+
+{
+id:3,
+name:"فوطة مطبخ تجريبية 1",
+cat:"مطبخ",
+price:180,
+discount:35,
+emoji:"🧑‍🍳",
+colors:[
+["أبيض","#fff"],
+["لبني","#bfe7f2"],
+["بيج","#d8c2a0"]
+]
+},
+
+{
+id:4,
+name:"فوطة مطبخ تجريبية 2",
+cat:"مطبخ",
+price:220,
+discount:50,
+emoji:"🧑‍🍳",
+colors:[
+["أبيض","#fff"],
+["رمادي","#aaa"]
+]
+},
+
+{
+id:5,
+name:"دواسة تجريبية 1",
+cat:"دواسات",
+price:250,
+discount:25,
+emoji:"🦶",
+colors:[
+["بيج","#d8c2a0"],
+["رمادي","#aaa"]
+]
+},
+
+{
+id:6,
+name:"دواسة تجريبية 2",
+cat:"دواسات",
+price:300,
+discount:60,
+emoji:"🦶",
+colors:[
+["أبيض","#fff"],
+["لبني","#bfe7f2"]
+]
+},
+
+{
+id:7,
+name:"فوطة طباعة تجريبية 1",
+cat:"طباعة",
+price:280,
+discount:45,
+emoji:"🖨️",
+colors:[
+["أبيض","#fff"],
+["لبني","#bfe7f2"]
+]
+},
+
+{
+id:8,
+name:"فوطة طباعة تجريبية 2",
+cat:"طباعة",
+price:320,
+discount:30,
+emoji:"🖨️",
+colors:[
+["أبيض","#fff"],
+["بيج","#d8c2a0"]
+]
+},
+
+{
+id:9,
+name:"بشكير تجريبي 1",
+cat:"بشاكير",
+price:420,
+discount:40,
+emoji:"🛁",
+colors:[
+["أبيض","#fff"],
+["لبني","#bfe7f2"]
+]
+},
+
+{
+id:10,
+name:"بشكير تجريبي 2",
+cat:"بشاكير",
+price:470,
+discount:55,
+emoji:"🛁",
+colors:[
+["أبيض","#fff"],
+["رمادي","#aaa"]
+]
+},
+
+{
+id:11,
+name:"روب تجريبي 1",
+cat:"أرواب",
+price:850,
+discount:35,
+emoji:"🥋",
+colors:[
+["أبيض","#fff"],
+["بيج","#d8c2a0"]
+]
+},
+
+{
+id:12,
+name:"روب تجريبي 2",
+cat:"أرواب",
+price:900,
+discount:60,
+emoji:"🥋",
+colors:[
+["أبيض","#fff"],
+["لبني","#bfe7f2"]
+]
+}
+
+];
+
+
+/* ================= CART ================= */
+
+let cart =
+JSON.parse(
+localStorage.getItem("elasuotyCart") || "[]"
+);
+
+const selected={};
+
+/* كمية كل منتج قبل إضافته للسلة */
+const productQuantities={};
+
+
+/* ================= CITIES ================= */
+
+const cities={
+
+"القاهرة":[
+"مدينة نصر",
+"مصر الجديدة",
+"المعادي",
+"حلوان",
+"التجمع الخامس",
+"الشروق",
+"العباسية"
+],
+
+"الجيزة":[
+"الجيزة",
+"6 أكتوبر",
+"الشيخ زايد",
+"العجوزة",
+"الدقي",
+"الهرم",
+"فيصل"
+],
+
+"الإسكندرية":[
+"الإسكندرية",
+"سموحة",
+"سيدي جابر",
+"العصافرة",
+"ميامي",
+"المنتزه",
+"برج العرب"
+],
+
+"الغربية":[
+"المحلة الكبرى",
+"طنطا",
+"زفتى",
+"كفر الزيات",
+"سمنود",
+"قطور",
+"بسيون"
+],
+
+"الدقهلية":[
+"المنصورة",
+"ميت غمر",
+"طلخا",
+"دكرنس",
+"السنبلاوين",
+"أجا"
+],
+
+"الشرقية":[
+"الزقازيق",
+"العاشر من رمضان",
+"بلبيس",
+"منيا القمح",
+"فاقوس",
+"أبو كبير"
+],
+
+"القليوبية":[
+"بنها",
+"شبرا الخيمة",
+"قليوب",
+"الخصوص",
+"الخانكة",
+"طوخ"
+],
+
+"المنوفية":[
+"شبين الكوم",
+"منوف",
+"السادات",
+"أشمون",
+"الباجور",
+"قويسنا"
+],
+
+"دمياط":[
+"دمياط",
+"رأس البر",
+"دمياط الجديدة",
+"فارسكور",
+"كفر سعد"
+],
+
+"كفر الشيخ":[
+"كفر الشيخ",
+"دسوق",
+"فوه",
+"مطوبس",
+"الحامول",
+"بلطيم"
+],
+
+"البحيرة":[
+"دمنهور",
+"كفر الدوار",
+"رشيد",
+"إدكو",
+"أبو حمص",
+"حوش عيسى"
+],
+
+"بورسعيد":[
+"بورسعيد",
+"بورفؤاد"
+],
+
+"الإسماعيلية":[
+"الإسماعيلية",
+"فايد",
+"القنطرة شرق",
+"القنطرة غرب"
+],
+
+"السويس":[
+"السويس",
+"العين السخنة",
+"عتاقة"
+]
+
+};
+
+
+/* ================= CATEGORIES ================= */
+
+function openTowels(){
+
+categoriesSection.style.display="none";
+subCategoriesSection.style.display="block";
+productsSection.style.display="none";
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+}
+
+
+function openCategory(cat){
+
+categoriesSection.style.display="none";
+subCategoriesSection.style.display="none";
+productsSection.style.display="block";
+
+categoryTitle.textContent=cat;
+
+renderProducts(
+products.filter(p=>p.cat===cat)
+);
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+}
+
+
+function openSubCategory(cat){
+
+subCategoriesSection.style.display="none";
+productsSection.style.display="block";
+
+categoryTitle.textContent=cat;
+
+renderProducts(
+products.filter(p=>p.cat===cat)
+);
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+}
+
+
+function backToMainCategories(){
+
+subCategoriesSection.style.display="none";
+productsSection.style.display="none";
+categoriesSection.style.display="block";
+
+window.scrollTo({
+top:categoriesSection.offsetTop-80,
+behavior:"smooth"
+});
+
+}
+
+
+function backFromProducts(){
+
+productsSection.style.display="none";
+
+let title=categoryTitle.textContent;
+
+if(
+["مطبخ","دواسات","طباعة"].includes(title)
+){
+
+subCategoriesSection.style.display="block";
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+return;
+
+}
+
+categoriesSection.style.display="block";
+
+window.scrollTo({
+top:categoriesSection.offsetTop-80,
+behavior:"smooth"
+});
+
+}
+
+
+/* ================= PRODUCTS ================= */
+
+function renderProducts(list){
+
+document.getElementById("products").innerHTML=
+
+list.map(p=>{
+
+let newPrice=
+Math.round(
+p.price -
+(p.price*p.discount/100)
+);
+
+/* الكمية الافتراضية */
+if(!productQuantities[p.id]){
+productQuantities[p.id]=1;
+}
+
+return `
+
+<div class="card">
+
+<div class="discount">
+-${p.discount}%
+</div>
+
+<div class="product-img">
+
+<span class="product-icon">
+${p.emoji}
+</span>
+
+</div>
+
+<div class="quality">
+100% قطن
+</div>
+
+<h3>
+${p.name}
+</h3>
+
+<div class="old-price">
+${p.price.toLocaleString()} EGP
+</div>
+
+<div class="new-price">
+${newPrice.toLocaleString()} EGP
+</div>
+
+<div>
+اختار اللون:
+</div>
+
+<div class="colors">
+
+${p.colors.map((c,i)=>`
+
+<button
+class="color"
+title="${c[0]}"
+style="background:${c[1]}"
+onclick="chooseColor(${p.id},${i},this)"
+></button>
+
+`).join("")}
+
+</div>
+
+<div class="quantity-title">
+الكمية:
+</div>
+
+<div class="product-quantity">
+
+<button
+class="product-quantity-btn"
+onclick="changeProductQuantity(${p.id},-1)"
+>
+−
+</button>
+
+<span
+class="product-quantity-number"
+id="productQty${p.id}"
+>
+${productQuantities[p.id]}
+</span>
+
+<button
+class="product-quantity-btn"
+onclick="changeProductQuantity(${p.id},1)"
+>
++
+</button>
+
+</div>
+
+<button
+class="add"
+onclick="addToCart(${p.id})"
+>
+🛒 إضافة للطلب
+</button>
+
+</div>
+
+`;
+
+}).join("");
+
+}
+
+
+function changeProductQuantity(id,change){
+
+if(!productQuantities[id]){
+productQuantities[id]=1;
+}
+
+productQuantities[id]+=change;
+
+if(productQuantities[id]<1){
+productQuantities[id]=1;
+}
+
+if(productQuantities[id]>99){
+productQuantities[id]=99;
+}
+
+const number=
+document.getElementById(
+"productQty"+id
+);
+
+if(number){
+number.textContent=
+productQuantities[id];
+}
+
+}
+
+
+function chooseColor(id,i,el){
+
+selected[id]=i;
+
+el.parentElement
+.querySelectorAll(".color")
+.forEach(
+x=>x.classList.remove("selected")
+);
+
+el.classList.add("selected");
+
+}
+
+
+function addToCart(id){
+
+if(
+selected[id]===undefined
+){
+
+showNotification(
+"⚠ من فضلك اختر اللون أولًا",
+"warning"
+);
+
+return;
+
+}
+
+let p=
+products.find(
+x=>x.id===id
+);
+
+let color=
+p.colors[selected[id]][0];
+
+let quantity=
+productQuantities[id] || 1;
+
+let found=
+cart.find(
+x=>x.id===id &&
+x.color===color
+);
+
+if(found){
+
+found.qty+=quantity;
+
+}else{
+
+cart.push({
+id:id,
+color:color,
+qty:quantity
+});
+
+}
+
+saveCart();
+
+showNotification(
+"✓ تمت إضافة "+quantity+" قطعة للطلب",
+"success"
+);
+
+}
+
+
+/* ================= CART ================= */
+
+function saveCart(){
+
+localStorage.setItem(
+"elasuotyCart",
+JSON.stringify(cart)
+);
+
+renderCart();
+
+}
+
+
+/* زيادة الكمية داخل السلة */
+
+function increaseQuantity(index){
+
+if(!cart[index]) return;
+
+cart[index].qty++;
+
+saveCart();
+
+}
+
+
+/* تقليل الكمية داخل السلة */
+
+function decreaseQuantity(index){
+
+if(!cart[index]) return;
+
+if(cart[index].qty>1){
+
+cart[index].qty--;
+
+}else{
+
+cart.splice(index,1);
+
+showNotification(
+"تم حذف المنتج من السلة",
+"success"
+);
+
+}
+
+saveCart();
+
+}
+
+
+/* حذف المنتج بالكامل */
+
+function removeItem(i){
+
+cart.splice(i,1);
+
+saveCart();
+
+showNotification(
+"تم حذف المنتج من السلة",
+"success"
+);
+
+}
+
+
+function renderCart(){
+
+document.getElementById(
+"cartCount"
+).textContent=
+cart.reduce(
+(a,x)=>a+x.qty,
+0
+);
+
+let box=
+document.getElementById(
+"cartItems"
+);
+
+if(!cart.length){
+
+box.textContent=
+"السلة فارغة.";
+
+document.getElementById(
+"total"
+).textContent=
+"الإجمالي: 0 EGP";
+
+return;
+
+}
+
+let total=0;
+
+box.innerHTML=
+
+cart.map((x,i)=>{
+
+let p=
+products.find(
+z=>z.id===x.id
+);
+
+let newPrice=
+Math.round(
+p.price-
+(p.price*p.discount/100)
+);
+
+total+=
+newPrice*x.qty;
+
+return `
+
+<div class="row">
+
+<div class="cart-product-info">
+
+${p.name}
+
+<br>
+
+<span style="font-size:14px;color:#777">
+اللون: ${x.color}
+</span>
+
+<br>
+
+<span style="font-size:14px">
+سعر القطعة: ${newPrice.toLocaleString()} EGP
+</span>
+
+</div>
+
+<div class="quantity-box">
+
+<button
+class="quantity-btn"
+onclick="decreaseQuantity(${i})"
+title="تقليل"
+>
+−
+</button>
+
+<span class="quantity-number">
+${x.qty}
+</span>
+
+<button
+class="quantity-btn"
+onclick="increaseQuantity(${i})"
+title="زيادة"
+>
++
+</button>
+
+</div>
+
+<button
+class="delete-btn"
+onclick="removeItem(${i})"
+>
+حذف
+</button>
+
+</div>
+
+`;
+
+}).join("");
+
+document.getElementById(
+"total"
+).textContent=
+"الإجمالي: "+
+total.toLocaleString()+
+" EGP";
+
+}
+
+
+/* ================= CITIES ================= */
+
+function updateCities(){
+
+const governorate=
+document.getElementById(
+"governorate"
+).value;
+
+const city=
+document.getElementById(
+"city"
+);
+
+city.innerHTML="";
+
+if(!governorate){
+
+city.disabled=true;
+
+city.innerHTML=
+"<option>اختر المحافظة أولًا</option>";
+
+return;
+
+}
+
+city.disabled=false;
+
+city.innerHTML=
+"<option value=''>اختر المدينة</option>";
+
+cities[governorate].forEach(c=>{
+
+let option=
+document.createElement(
+"option"
+);
+
+option.value=c;
+option.textContent=c;
+
+city.appendChild(option);
+
+});
+
+}
+
+
+/* ================= ORDER + GOOGLE SHEETS ================= */
 
 async function placeOrder(){
-if(!cart.length){showNotification("⚠ السلة فارغة","warning");return}
-const name=document.getElementById("name").value.trim(),phone1=document.getElementById("phone1").value.trim(),phone2=document.getElementById("phone2").value.trim(),governorate=document.getElementById("governorate").value,city=document.getElementById("city").value,area=document.getElementById("area").value.trim(),address=document.getElementById("address").value.trim();
-if(!name||!phone1||!governorate||!city||!area){showNotification("⚠ من فضلك أكمل البيانات المطلوبة","warning");return}
-let total=cart.reduce((s,x)=>{let p=products.find(p=>p.id===x.id),np=Math.round(p.price-p.price*p.discount/100);return s+np*x.qty},0);
-const order={id:Date.now(),date:new Date().toISOString(),name,phone1,phone2,governorate,city,area,address,payment:"الدفع عند الاستلام",total,items:[...cart]};
-const button=document.querySelector(".primary");button.disabled=true;button.textContent="جاري إرسال الطلب...";
-try{
-await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(order)});
-cart=[];saveCart();
-["name","phone1","phone2","area","address"].forEach(id=>document.getElementById(id).value="");
-document.getElementById("governorate").value="";document.getElementById("city").innerHTML="<option>اختر المحافظة أولًا</option>";document.getElementById("city").disabled=true;
-showNotification("✓ تم استلام طلبك بنجاح","success");
-}catch(e){console.error(e);showNotification("⚠ حصل خطأ أثناء إرسال الطلب","warning")}
-finally{button.disabled=false;button.textContent="تأكيد الطلب"}
+
+if(!cart.length){
+
+showNotification(
+"⚠ السلة فارغة",
+"warning"
+);
+
+return;
+
 }
+
+const customerName=
+document.getElementById("name").value.trim();
+
+const phone1=
+document.getElementById("phone1").value.trim();
+
+const phone2=
+document.getElementById("phone2").value.trim();
+
+const governorate=
+document.getElementById("governorate").value;
+
+const city=
+document.getElementById("city").value;
+
+const area=
+document.getElementById("area").value.trim();
+
+const address=
+document.getElementById("address").value.trim();
+
+if(
+!customerName ||
+!phone1 ||
+!governorate ||
+!city ||
+!area
+){
+
+showNotification(
+"⚠ من فضلك أكمل البيانات المطلوبة",
+"warning"
+);
+
+return;
+
+}
+
+let total=
+cart.reduce(
+(sum,item)=>{
+
+let p=
+products.find(
+x=>x.id===item.id
+);
+
+let price=
+Math.round(
+p.price -
+(p.price*p.discount/100)
+);
+
+return sum +
+(price*item.qty);
+
+},
+0
+);
+
+
+/* تجهيز بيانات الطلب */
+
+const order={
+
+orderId:Date.now(),
+
+date:
+new Date().toLocaleString("ar-EG"),
+
+name:
+customerName,
+
+phone1:
+phone1,
+
+phone2:
+phone2,
+
+governorate:
+governorate,
+
+city:
+city,
+
+area:
+area,
+
+address:
+address,
+
+payment:
+"الدفع عند الاستلام",
+
+total:
+total,
+
+items:
+cart.map(item=>{
+
+let p=
+products.find(
+x=>x.id===item.id
+);
+
+let price=
+Math.round(
+p.price -
+(p.price*p.discount/100)
+);
+
+return {
+
+name:p.name,
+
+color:item.color,
+
+quantity:item.qty,
+
+price:price
+
+};
+
+})
+
+};
+
+
+/* حفظ نسخة على الهاتف */
+
+let orders=
+JSON.parse(
+localStorage.getItem(
+"elasuotyOrders"
+) || "[]"
+);
+
+orders.unshift(order);
+
+localStorage.setItem(
+"elasuotyOrders",
+JSON.stringify(orders)
+);
+
+
+/* إرسال الطلب إلى Google Apps Script */
+
+try{
+
+await fetch(
+APPS_SCRIPT_URL,
+{
+method:"POST",
+
+mode:"no-cors",
+
+headers:{
+"Content-Type":
+"text/plain;charset=utf-8"
+},
+
+body:
+JSON.stringify(order)
+
+}
+);
+
+}catch(error){
+
+console.log(
+"Apps Script error:",
+error
+);
+
+}
+
+
+/* تفريغ السلة */
+
+cart=[];
+
+saveCart();
+
+
+/* تفريغ البيانات */
+
+document.getElementById("name").value="";
+document.getElementById("phone1").value="";
+document.getElementById("phone2").value="";
+
+document.getElementById("governorate").value="";
+
+document.getElementById("city").innerHTML=
+"<option>اختر المحافظة أولًا</option>";
+
+document.getElementById("city").disabled=true;
+
+document.getElementById("area").value="";
+document.getElementById("address").value="";
+
+
+showNotification(
+"✓ تم استلام طلبك بنجاح، سيتم التواصل معك في أقرب وقت.",
+"success"
+);
+
+}
+
+
+/* ================= NOTIFICATION ================= */
+
 let notificationTimer;
-function showNotification(text,type="success"){let n=document.getElementById("notification");clearTimeout(notificationTimer);n.textContent=text;n.className="";n.classList.add(type);setTimeout(()=>n.classList.add("show"),10);notificationTimer=setTimeout(()=>n.classList.remove("show"),4500)}
-function goTo(id){document.getElementById(id).scrollIntoView({behavior:"smooth"})}
-function toggleLang(){showNotification("English version coming soon","success")}
-window.addEventListener("scroll",()=>{let h=document.querySelector("header");if(innerWidth<=600){if(scrollY>80)h.classList.add("small");else h.classList.remove("small")}})
+
+function showNotification(
+text,
+type="success"
+){
+
+let n=
+document.getElementById(
+"notification"
+);
+
+clearTimeout(
+notificationTimer
+);
+
+n.textContent=text;
+
+n.className="";
+
+n.classList.add(type);
+
+setTimeout(()=>{
+n.classList.add("show");
+},10);
+
+notificationTimer=
+setTimeout(()=>{
+n.classList.remove("show");
+},4500);
+
+}
+
+
+/* ================= NAV ================= */
+
+function goTo(id){
+
+document.getElementById(id)
+.scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+
+function toggleLang(){
+
+showNotification(
+"English version coming soon",
+"success"
+);
+
+}
+
+
+/* ================= MOBILE HEADER ================= */
+
+window.addEventListener(
+"scroll",
+()=>{
+
+const header=
+document.querySelector("header");
+
+const currentScroll=
+window.scrollY;
+
+if(
+window.innerWidth<=600
+){
+
+if(currentScroll>80){
+
+header.classList.add(
+"small"
+);
+
+}else{
+
+header.classList.remove(
+"small"
+);
+
+}
+
+}
+
+}
+);
+
+
+/* ================= START ================= */
+
 renderCart();
+
 </script>
+
 </body>
 </html>
