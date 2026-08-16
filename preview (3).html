@@ -1,0 +1,126 @@
+async function placeOrder(){
+
+  if(!cart.length){
+    showNotification("⚠ السلة فارغة","warning");
+    return;
+  }
+
+  const name = document.getElementById("name").value.trim();
+  const phone1 = document.getElementById("phone1").value.trim();
+  const phone2 = document.getElementById("phone2").value.trim();
+  const governorate = document.getElementById("governorate").value;
+  const city = document.getElementById("city").value;
+  const area = document.getElementById("area").value.trim();
+  const address = document.getElementById("address").value.trim(); 
+
+  if(!name || !phone1 || !governorate || !city || !area){
+    showNotification(
+      "⚠ من فضلك أكمل البيانات المطلوبة",
+      "warning"
+    );
+    return;
+  }
+
+  let total = cart.reduce((sum,x)=>{
+
+    const p = products.find(p => p.id === x.id);
+
+    const newPrice = Math.round(
+      p.price - (p.price * p.discount / 100)
+    );
+
+    return sum + newPrice * x.qty;
+
+  },0);
+
+  const order = {
+
+    id: Date.now(),
+
+    date: new Date().toISOString(),
+
+    name: name,
+
+    phone1: phone1,
+
+    phone2: phone2,
+
+    governorate: governorate,
+
+    city: city,
+
+    area: area,
+
+    address: address,
+
+    payment: "الدفع عند الاستلام",
+
+    total: total,
+
+    items: [...cart]
+
+  };
+
+  const SCRIPT_URL =
+  "https://script.google.com/macros/s/AKfycbxo68cmp3aeCPQr5GJcAmzN7xK0BWQEMz3Hwzhx-nZM903iE83c8IAxnd-ZL3dfLKU/exec";
+
+  const button = document.querySelector(".primary");
+
+  button.disabled = true;
+  button.textContent = "جاري إرسال الطلب...";
+
+  try{
+
+    await fetch(SCRIPT_URL,{
+
+      method:"POST",
+
+      mode:"no-cors",
+
+      headers:{
+        "Content-Type":"text/plain;charset=utf-8"
+      },
+
+      body:JSON.stringify(order)
+
+    });
+
+    cart = [];
+
+    saveCart();
+
+    document.getElementById("name").value="";
+    document.getElementById("phone1").value="";
+    document.getElementById("phone2").value="";
+    document.getElementById("governorate").value="";
+
+    document.getElementById("city").innerHTML =
+      "<option>اختر المحافظة أولًا</option>";
+
+    document.getElementById("city").disabled=true;
+
+    document.getElementById("area").value="";
+    document.getElementById("address").value="";
+
+    showNotification(
+      "✓ تم استلام طلبك بنجاح",
+      "success"
+    );
+
+  }catch(error){
+
+    console.error(error);
+
+    showNotification(
+      "⚠ حصل خطأ أثناء إرسال الطلب",
+      "warning"
+    );
+
+  }finally{
+
+    button.disabled=false;
+    button.textContent="تأكيد الطلب";
+
+  }
+
+}
