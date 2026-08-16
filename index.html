@@ -6,7 +6,7 @@
 <title>ELASUOTY TEX</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--blue:#bfe7f2;--dark:#16333b;--soft:#f5fbfd;--red:#e53935;--green:#286b5a}
+:root{--blue:#14b8a6;--dark:#0f172a;--soft:#f5f1eb;--red:#e53935;--green:#0f766e}
 body{font-family:Arial,Tahoma,sans-serif;background:var(--soft);color:var(--dark)}
 button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
 header{background:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px #0000000d}
@@ -20,7 +20,7 @@ nav button{background:var(--blue);padding:10px 16px;border-radius:12px;font-weig
 .categories{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .cat,.subcat{background:#fff;border:2px solid transparent;border-radius:20px;padding:15px;text-align:center;box-shadow:0 5px 20px #00000009;transition:.2s}
 .cat:hover,.subcat:hover{border-color:var(--blue);transform:translateY(-3px)}
-.cat .pic,.subcat .pic{height:120px;border-radius:15px;background:#f3fbfd;display:grid;place-items:center;font-size:45px;margin-bottom:12px}
+.cat .pic,.subcat .pic{height:120px;border-radius:15px;background:#f0fdfa;display:grid;place-items:center;font-size:45px;margin-bottom:12px}
 #subCategoriesSection,#productsSection{display:none}.subcategories{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:850px;margin:auto}
 .subcat .pic{height:130px;font-size:48px}
 .section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.section-head h2{margin:0}
@@ -33,7 +33,7 @@ nav button{background:var(--blue);padding:10px 16px;border-radius:12px;font-weig
 .old-price{font-size:14px;color:#888;text-decoration:line-through;margin:3px}.new-price{font-weight:900;font-size:21px;margin:5px 3px 10px}
 .colors{display:flex;gap:8px;margin:10px 3px}.color{width:27px;height:27px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #bbb}.color.selected{box-shadow:0 0 0 3px var(--dark)}
 .add,.primary{width:100%;padding:11px;border-radius:11px;background:var(--dark);color:#fff;font-weight:800;margin-top:5px}
-.offers-banner{width:100%;overflow:hidden;background:#eaf7fa;border-top:1px solid #d2edf2;border-bottom:1px solid #d2edf2;padding:13px 0;direction:ltr}
+.offers-banner{width:100%;overflow:hidden;background:#ecfeff;border-top:1px solid #d2edf2;border-bottom:1px solid #d2edf2;padding:13px 0;direction:ltr}
 .offers-track{display:flex;width:max-content;gap:35px;align-items:center;animation:offersMove 25s linear infinite}
 .offer{direction:rtl;white-space:nowrap;font-size:15px;font-weight:900;color:#315b64;background:#fff;padding:8px 16px;border-radius:30px;border:1px solid #d4edf1}.discount-offer{color:#b52b2b;background:#fff0f0;border-color:#ffd0d0}.brand-offer{color:#16333b;background:#d7f0f5;border-color:#b9e1e8;letter-spacing:1px}
 @keyframes offersMove{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
@@ -46,7 +46,7 @@ nav button{background:var(--blue);padding:10px 16px;border-radius:12px;font-weig
 .reviews-slider{width:100%;overflow:hidden;padding:5px 0 15px;direction:ltr}.reviews-track{display:flex;gap:15px;width:max-content;animation:reviewsMove 32s linear infinite}
 .review{direction:rtl;flex:0 0 280px;background:#fff;padding:20px;border-radius:18px;box-shadow:0 5px 20px #0000000b;line-height:1.8}.review strong{display:block;margin-top:8px}
 @keyframes reviewsMove{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-.contact-follow{text-align:center;margin-top:15px;background:#eaf7fa;border:1px solid #d2edf2;border-radius:16px;padding:16px;line-height:1.8}.contact-title{font-weight:900;font-size:16px}
+.contact-follow{text-align:center;margin-top:15px;background:#ecfeff;border:1px solid #d2edf2;border-radius:16px;padding:16px;line-height:1.8}.contact-title{font-weight:900;font-size:16px}
 .phone-link{display:inline-block;margin-top:5px;font-size:21px;font-weight:900;color:var(--dark);text-decoration:none;direction:ltr}
 footer{margin-top:50px;background:var(--dark);color:#fff;padding:35px 18px;text-align:center;line-height:2}
 @media(max-width:800px){.categories{grid-template-columns:repeat(2,1fr)}.subcategories{grid-template-columns:repeat(3,1fr);gap:10px}}
